@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - DealScout{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Login</h1>
+            <p>Get access to your Orders, Wishlist and Recommendations</p>
+        </div>
+
+        {% if messages %}
+        <div class="auth-messages">
+            {% for message in messages %}
+            <div class="message message-{{ message.tags }}">
+                <i
+                    class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Login</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>New to DealScout? <a href="{% url 'core:register' %}">Create an account</a></p>
+        </div>
+    </div>
+
+    <div class="auth-benefits">
+        <h2>Login Benefits</h2>
+        <ul>
+            <li><i class="fas fa-bell"></i> Get Price Drop Alerts</li>
+            <li><i class="fas fa-heart"></i> Save Products to Wishlist</li>
+            <li><i class="fas fa-history"></i> View Price History</li>
+            <li><i class="fas fa-star"></i> Personalized Recommendations</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    .auth-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 20px;
+        min-height: calc(100vh - 300px);
+    }
+
+    .auth-card {
+        background: #fff;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .auth-header {
+        background: linear-gradient(135deg, #2874f0 0%, #1a5dc8 100%);
+        color: #fff;
+        padding: 32px;
+    }
+
+    .auth-header h1 {
+        font-size: 28px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .auth-header p {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .auth-messages {
+        padding: 16px 32px 0;
+    }
+
+    .message {
+        padding: 12px 16px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    .message-error {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .message-success {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    .auth-form {
+        padding: 32px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #878787;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+        border-color: #2874f0;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 16px;
+        background: #fb641b;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+        background: #e55a18;
+    }
+
+    .auth-footer {
+        padding: 24px 32px;
+        text-align: center;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .auth-footer a {
+        color: #2874f0;
+        font-weight: 500;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .auth-benefits {
+        background: linear-gradient(135deg, #2874f0 0%, #1a5dc8 100%);
+        color: #fff;
+        padding: 32px;
+        border-radius: 4px;
+        height: fit-content;
+    }
+
+    .auth-benefits h2 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 24px;
+    }
+
+    .auth-benefits ul {
+        list-style: none;
+    }
+
+    .auth-benefits li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        font-size: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .auth-benefits li:last-child {
+        border-bottom: none;
+    }
+
+    .auth-benefits i {
+        font-size: 18px;
+        width: 24px;
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .auth-container {
+            grid-template-columns: 1fr;
+        }
+
+        .auth-benefits {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}

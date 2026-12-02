@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}DealScout - Compare Prices Across Retailers{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <!-- Hero Section with Search -->
+    <div class="hero-section">
+        <div class="hero-banner hero-search-banner">
+            <div class="hero-search-content">
+                <div class="hero-search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h1>Live Price Comparison</h1>
+                <p>Search any product to get <strong>REAL-TIME prices</strong> from Amazon & Flipkart instantly</p>
+
+                <form action="{% url 'core:search' %}" method="GET" class="hero-search-form">
+                    <input type="text" name="q" placeholder="Search for iPhone 15, Samsung TV, Laptop, Headphones..."
+                        required>
+                    <button type="submit">
+                        Compare Now <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="hero-powered">
+                    <i class="fas fa-bolt"></i> Powered by Live Scraping - Gets data directly from retailer websites
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Categories -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>Top Categories</h2>
+            <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="categories-grid">
+            <a href="{% url 'core:search' %}?q=mobile+phones" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/mobile.png' %}" alt="Mobiles"
+                        onerror="this.src='https://rukminim2.flixcart.com/flap/80/80/image/22fddf3c7da4c4f4.png'">
+                </div>
+                <h3>Mobiles</h3>
+                <p>Up to 40% Off</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=laptops" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/laptop.png' %}" alt="Laptops"
+                        onerror="this.src='https://rukminim2.flixcart.com/flap/80/80/image/69c6589653afdb9a.png'">
+                </div>
+                <h3>Laptops</h3>
+                <p>From ₹35,999</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=tv" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/tv.png' %}" alt="TVs">
+                </div>
+                <h3>TVs</h3>
+                <p>Up to 50% Off</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=headphones" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/audio.png' %}" alt="Audio">
+                </div>
+                <h3>Audio</h3>
+                <p>Best Prices</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=cameras" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/camera.png' %}" alt="Cameras">
+                </div>
+                <h3>Cameras</h3>
+                <p>Latest Models</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=watch" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/watch.png' %}" alt="Watches">
+                </div>
+                <h3>Watches</h3>
+                <p>From ₹1,499</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=tablets" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/tablet.png' %}" alt="Tablets">
+                </div>
+                <h3>Tablets</h3>
+                <p>Great Deals</p>
+            </a>
+            <a href="{% url 'core:search' %}?q=gaming" class="category-card">
+                <div class="category-card-icon">
+                    <img src="{% static 'images/icons/gaming.png' %}" alt="Gaming">
+                </div>
+                <h3>Gaming</h3>
+                <p>Top Brands</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="section-card">
+        <div class="section-header">
+            <h2>How DealScout Works</h2>
+        </div>
+        <div class="works-grid">
+            <div class="works-item">
+                <div class="works-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Search Any Product</h3>
+                <p>Enter the product name or browse from our categories. We support all major electronics and gadgets.
+                </p>
+            </div>
+            <div class="works-item">
+                <div class="works-icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Compare Prices</h3>
+                <p>Get real-time prices from Amazon, Flipkart, and other retailers. See the best deals side by side.</p>
+            </div>
+            <div class="works-item">
+                <div class="works-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <h3>Save Money</h3>
+                <p>Choose the best price and buy directly from the retailer. No middlemen, no extra fees.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

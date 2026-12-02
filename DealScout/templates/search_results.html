@@ -1,0 +1,265 @@
+﻿{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ query }} - Price Comparison | DealScout{% endblock %}
+
+{% block content %}
+{% if not query %}
+<!-- No Search Query -->
+<div class="home-container">
+    <div class="section-card">
+        <div class="no-results">
+            <i class="fas fa-search"></i>
+            <h2>Start Your Search</h2>
+            <p>Enter a product name above to compare prices across retailers.</p>
+        </div>
+    </div>
+</div>
+
+{% elif error %}
+<!-- Error State -->
+<div class="home-container">
+    <div class="section-card">
+        <div class="no-results">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>Something went wrong</h2>
+            <p>{{ error }}</p>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="results-container">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar">
+        <div class="filters-header">
+            <h3>Filters</h3>
+            <a href="#">Clear All</a>
+        </div>
+
+        <div class="filter-section">
+            <h4>Categories</h4>
+            <div class="filter-option">
+                <input type="checkbox" id="cat-mobiles">
+                <label for="cat-mobiles">Mobiles</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="cat-laptops">
+                <label for="cat-laptops">Laptops</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="cat-electronics">
+                <label for="cat-electronics">Electronics</label>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h4>Brand</h4>
+            <div class="filter-option">
+                <input type="checkbox" id="brand-apple">
+                <label for="brand-apple">Apple</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="brand-samsung">
+                <label for="brand-samsung">Samsung</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="brand-google">
+                <label for="brand-google">Google</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="brand-oneplus">
+                <label for="brand-oneplus">OnePlus</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="brand-others">
+                <label for="brand-others">Others</label>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h4>Retailer</h4>
+            <div class="filter-option">
+                <input type="checkbox" id="ret-amazon">
+                <label for="ret-amazon">Amazon</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="ret-flipkart">
+                <label for="ret-flipkart">Flipkart</label>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h4>Customer Ratings</h4>
+            <div class="filter-option">
+                <input type="checkbox" id="rating-4">
+                <label for="rating-4">4&#9733; & above</label>
+            </div>
+            <div class="filter-option">
+                <input type="checkbox" id="rating-3">
+                <label for="rating-3">3&#9733; & above</label>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Results Main -->
+    <div class="results-main">
+        <div class="results-header">
+            <h1>{{ query }}</h1>
+            <div class="results-count">
+                (Showing <span>{{ total_products }}</span> products)
+            </div>
+        </div>
+
+        {% if best_deal %}
+        <!-- Best Deal Banner -->
+        <div class="best-deal-banner">
+            <div class="best-deal-content">
+                <i class="fas fa-trophy"></i>
+                <div>
+                    <h3>Best Deal Found!</h3>
+                    <p>{{ best_deal.name|truncatechars:50 }} on {{ best_deal.retailer }}</p>
+                </div>
+            </div>
+            <div class="best-deal-price">₹{{ best_deal.price|floatformat:0 }}</div>
+        </div>
+        {% endif %}
+
+        <div class="products-list">
+            {% if amazon_products %}
+            {% for product in amazon_products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy"
+                        onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'product-placeholder\'><i class=\'fas fa-mobile-alt\'></i><span>{{ product.retailer }}</span></div>';">
+                    {% else %}
+                    <div class="product-placeholder">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>{{ product.retailer }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="product-details">
+                    <a href="{{ product.url }}" target="_blank" class="product-title">
+                        {{ product.name }}
+                    </a>
+
+                    {% if product.rating %}
+                    <div class="product-rating">
+                        <span class="rating-badge">
+                            {{ product.rating }} <i class="fas fa-star"></i>
+                        </span>
+                        <span class="review-count">({{ product.review_count|default:"0" }} Reviews)</span>
+                    </div>
+                    {% endif %}
+
+                    <ul class="product-features">
+                        <li>Official product with warranty</li>
+                        <li>Free delivery available</li>
+                    </ul>
+
+                    <div class="product-price-section">
+                        <span class="product-price">₹{{ product.price|floatformat:0 }}</span>
+                        {% if product.original_price %}
+                        <span class="product-original-price">₹{{ product.original_price|floatformat:0 }}</span>
+                        {% if product.discount %}
+                        <span class="product-discount">{{ product.discount }}% off</span>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+
+                    <div class="product-retailer">
+                        <span class="retailer-badge amazon">
+                            <i class="fab fa-amazon"></i> Amazon
+                        </span>
+                    </div>
+
+                    <div class="product-actions">
+                        <a href="{{ product.url }}" target="_blank" class="btn-buy">
+                            Buy Now
+                        </a>
+                        <a href="#" class="btn-wishlist">
+                            <i class="far fa-heart"></i> Wishlist
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if flipkart_products %}
+            {% for product in flipkart_products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy"
+                        onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<div class=\'product-placeholder\'><i class=\'fas fa-mobile-alt\'></i><span>{{ product.retailer }}</span></div>';">
+                    {% else %}
+                    <div class="product-placeholder">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>{{ product.retailer }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="product-details">
+                    <a href="{{ product.url }}" target="_blank" class="product-title">
+                        {{ product.name }}
+                    </a>
+
+                    {% if product.rating %}
+                    <div class="product-rating">
+                        <span class="rating-badge">
+                            {{ product.rating }} <i class="fas fa-star"></i>
+                        </span>
+                        <span class="review-count">({{ product.review_count|default:"0" }} Reviews)</span>
+                    </div>
+                    {% endif %}
+
+                    <ul class="product-features">
+                        <li>Official product with warranty</li>
+                        <li>Free delivery available</li>
+                    </ul>
+
+                    <div class="product-price-section">
+                        <span class="product-price">₹{{ product.price|floatformat:0 }}</span>
+                        {% if product.original_price %}
+                        <span class="product-original-price">₹{{ product.original_price|floatformat:0 }}</span>
+                        {% if product.discount %}
+                        <span class="product-discount">{{ product.discount }}% off</span>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+
+                    <div class="product-retailer">
+                        <span class="retailer-badge flipkart">
+                            <i class="fas fa-shopping-bag"></i> Flipkart
+                        </span>
+                    </div>
+
+                    <div class="product-actions">
+                        <a href="{{ product.url }}" target="_blank" class="btn-buy" style="background: #2874f0;">
+                            Buy Now
+                        </a>
+                        <a href="#" class="btn-wishlist">
+                            <i class="far fa-heart"></i> Wishlist
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if not amazon_products and not flipkart_products %}
+            <!-- No Products Found -->
+            <div class="no-results">
+                <i class="fas fa-box-open"></i>
+                <h2>No products found</h2>
+                <p>Try searching with different keywords or check back later.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

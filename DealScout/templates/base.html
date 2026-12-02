@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Deal Scout - Compare Prices{% endblock %}</title>
+
+    <!-- Google Fonts - Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Flipkart Style CSS -->
+    <link rel="stylesheet" href="{% static 'css/flipkart.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-inner">
+            <a href="{% url 'core:home' %}" class="logo-section">
+                <span class="logo">DealScout</span>
+                <span class="logo-tagline">
+                    <span>Explore</span>
+                    <span style="color: #ffe500;">Best Prices</span>
+                </span>
+            </a>
+
+            <form action="{% url 'core:search' %}" method="GET" class="search-container">
+                <input type="text" name="q" placeholder="Search for products, brands and more"
+                    value="{{ query|default:'' }}" autocomplete="off">
+                <button type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                <div class="header-link user-dropdown">
+                    <i class="fas fa-user"></i>
+                    {{ user.username }}
+                    <i class="fas fa-caret-down" style="margin-left: 4px;"></i>
+                </div>
+                <a href="{% url 'core:logout' %}" class="header-btn login-btn">Logout</a>
+                {% else %}
+                <a href="{% url 'core:login' %}" class="header-btn login-btn">Login</a>
+                <a href="{% url 'core:register' %}" class="header-link">
+                    <i class="fas fa-user-plus"></i>
+                    Sign Up
+                </a>
+                {% endif %}
+                <a href="#" class="header-link">
+                    <i class="fas fa-heart"></i>
+                    Wishlist
+                </a>
+                <a href="#" class="header-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    Cart
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="category-nav-inner">
+            <a href="{% url 'core:search' %}?q=mobile+phones" class="category-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Mobiles</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=laptops" class="category-item">
+                <i class="fas fa-laptop"></i>
+                <span>Laptops</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=tv" class="category-item">
+                <i class="fas fa-tv"></i>
+                <span>TVs</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=headphones" class="category-item">
+                <i class="fas fa-headphones"></i>
+                <span>Headphones</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=cameras" class="category-item">
+                <i class="fas fa-camera"></i>
+                <span>Cameras</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=watch" class="category-item">
+                <i class="far fa-clock"></i>
+                <span>Watches</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=tablets" class="category-item">
+                <i class="fas fa-tablet-alt"></i>
+                <span>Tablets</span>
+            </a>
+            <a href="{% url 'core:search' %}?q=gaming" class="category-item">
+                <i class="fas fa-gamepad"></i>
+                <span>Gaming</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <a href="#">Payments</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Report Bug</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Policy</h4>
+                    <a href="#">Return Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Security</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <div class="footer-bottom-item">
+                        <i class="fas fa-store"></i>
+                        <div>
+                            <span>Become a Seller</span><br>
+                            <strong>Start Selling</strong>
+                        </div>
+                    </div>
+                    <div class="footer-bottom-item">
+                        <i class="fas fa-ad"></i>
+                        <div>
+                            <span>Advertise</span><br>
+                            <strong>Contact Us</strong>
+                        </div>
+                    </div>
+                    <div class="footer-bottom-item">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <span>Gift Cards</span><br>
+                            <strong>Buy Now</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    &copy; 2024-2026 DealScout.com
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

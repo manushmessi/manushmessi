@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ current_category.name }} - Deal Scout{% endblock %}
+
+{% block content %}
+<!-- Category Header -->
+<div class="search-header">
+    <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 24px;">{{ current_category.icon|default:'📁' }}</span>
+        <div>
+            <h1 class="search-query">{{ current_category.name }}</h1>
+            <p class="search-count">{{ products|length }} product{{ products|length|pluralize }} in this category</p>
+        </div>
+    </div>
+</div>
+
+<!-- Subcategories (if any) -->
+{% if current_category.children.all %}
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+    {% for child in current_category.children.all %}
+    <a href="{% url 'core:category' child.slug %}"
+        style="padding: 8px 16px; background: white; border-radius: 20px; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        {{ child.icon|default:'' }} {{ child.name }}
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Product Grid -->
+<div class="product-grid">
+    {% for product in products %}
+    <a href="{% url 'core:product_detail' product.pk %}" class="product-card">
+        <div class="product-badges">
+            {% if product.best_retailer.trust_score >= 8 %}
+            <span class="badge badge-gold">⭐ Gold Seller</span>
+            {% endif %}
+        </div>
+
+        <div class="product-image-container">
+            <img src="{{ product.image_url|default:'/static/images/no-image.png' }}" alt="{{ product.name }}"
+                class="product-image">
+        </div>
+
+        <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-pricing">
+                <span class="product-price">₹{{ product.best_price|default:"---" }}</span>
+            </div>
+            <div class="product-meta">
+                <div class="product-rating">
+                    <span class="rating-stars">★★★★☆</span>
+                </div>
+                <span class="product-sold">{{ product.units_sold_estimate }} sold</span>
+            </div>
+        </div>
+    </a>
+    {% empty %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 64px; background: white; border-radius: 4px;">
+        <div style="font-size: 64px; margin-bottom: 16px;">📦</div>
+        <h2 style="font-size: 20px; margin-bottom: 8px;">No products in this category yet</h2>
+        <p style="color: #666;">Search for products to populate this category</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

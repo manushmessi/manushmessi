@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Price Comparison | Deal Scout{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <!-- Product Gallery -->
+    <div class="product-gallery">
+        <img src="{{ product.image_url|default:'/static/images/no-image.png' }}" alt="{{ product.name }}"
+            class="product-main-image" id="mainProductImage">
+
+        <!-- Product Badges -->
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+            {% for listing in listings %}
+            {% if listing.retailer.trust_score >= 8 %}
+            <span class="badge badge-gold">⭐ {{ listing.retailer.name }}</span>
+            {% elif listing.retailer.trust_score >= 6 %}
+            <span class="badge badge-verified">✓ {{ listing.retailer.name }}</span>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-detail-info">
+        <h1 class="product-detail-name">{{ product.name }}</h1>
+
+        <!-- Pricing Summary -->
+        <div class="product-detail-pricing">
+            <div style="display: flex; align-items: baseline; gap: 12px;">
+                <span class="detail-price-current">
+                    ₹{{ product.best_price|default:"N/A" }}
+                </span>
+                {% with first_listing=listings.first %}
+                {% if first_listing.original_price %}
+                <span class="detail-price-original">₹{{ first_listing.original_price }}</span>
+                <span class="product-discount" style="font-size: 14px;">{{ first_listing.discount_percentage }}%
+                    off</span>
+                {% endif %}
+                {% endwith %}
+            </div>
+            <p style="margin-top: 8px; font-size: 12px; color: #666;">
+                Lowest price from {{ listings.count }} retailer{{ listings.count|pluralize }}
+            </p>
+        </div>
+
+        <!-- Price Prediction Badge -->
+        {% if prediction.trend != 'unknown' %}
+        <div
+            class="prediction-badge {% if prediction.trend == 'down' %}wait{% elif prediction.trend == 'up' %}buy-now{% else %}stable{% endif %}">
+            <span class="prediction-icon">
+                {% if prediction.trend == 'down' %}📉{% elif prediction.trend == 'up' %}📈{% else %}➡️{% endif %}
+            </span>
+            <div>
+                <div class="prediction-text">{{ prediction.recommendation }}</div>
+                <div style="font-size: 12px; opacity: 0.8;">Confidence: {{ prediction.confidence|floatformat:0 }}%</div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Price Comparison Table -->
+        <div class="price-comparison">
+            <h3 style="font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                💰 Price Comparison
+            </h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Retailer</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for listing in listings %}
+                    <tr>
+                        <td>
+                            <div class="comparison-retailer">
+                                <span style="font-size: 20px;">
+                                    {% if 'Amazon' in listing.retailer.name %}🛒{% elif 'Flipkart' in
+                                    listing.retailer.name %}🛍️{% else %}🏪{% endif %}
+                                </span>
+                                <div>
+                                    <div style="font-weight: 600;">{{ listing.retailer.name }}</div>
+                                    <div style="font-size: 11px; color: #666;">Trust: {{ listing.retailer.trust_score
+                                        }}/10</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="comparison-price">₹{{ listing.current_price }}</span>
+                            {% if listing.original_price %}
+                            <div style="font-size: 11px; color: #999; text-decoration: line-through;">₹{{
+                                listing.original_price }}</div>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if listing.in_stock %}
+                            <span style="color: #4CAF50;">✓ In Stock</span>
+                            {% else %}
+                            <span style="color: #E62E2E;">✗ Out of Stock</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ listing.product_url }}" target="_blank" class="comparison-btn">
+                                Buy Now →
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 24px; color: #666;">
+                            No price listings available yet. Run a search to scrape prices.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Price History Chart -->
+        <div class="price-chart-container">
+            <div class="chart-header">
+                <h3 class="chart-title">📊 Price History (Last 30 Days)</h3>
+                <select id="chartPeriod" style="padding: 4px 8px; border-radius: 4px; border: 1px solid #ddd;">
+                    <option value="30">30 Days</option>
+                    <option value="60">60 Days</option>
+                    <option value="90">90 Days</option>
+                </select>
+            </div>
+            <canvas id="priceHistoryChart" height="200"></canvas>
+        </div>
+
+        <!-- Price Alert Form -->
+        <div class="alert-form">
+            <h3 class="alert-form-title">
+                <span>🔔</span>
+                Set Price Alert
+            </h3>
+            <p style="font-size: 12px; color: #666; margin-bottom: 12px;">
+                Get notified when the price drops to your target price
+            </p>
+            <form class="alert-form-inputs" id="alertForm">
+                <input type="hidden" name="product_id" value="{{ product.pk }}">
+                <input type="email" name="email" class="alert-input" placeholder="Your email" required>
+                <input type="number" name="target_price" class="alert-input" placeholder="Target price (₹)"
+                    value="{{ product.best_price|default:'' }}" required>
+                <button type="submit" class="alert-btn">Set Alert</button>
+            </form>
+            <div id="alertMessage" style="margin-top: 8px; font-size: 12px;"></div>
+        </div>
+
+        <!-- Product Specifications -->
+        {% if product.specifications %}
+        <div style="margin-top: 24px;">
+            <h3 style="font-size: 16px; margin-bottom: 12px;">📋 Specifications</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                {% for key, value in product.specifications.items %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 8px 0; color: #666; width: 40%;">{{ key }}</td>
+                    <td style="padding: 8px 0; font-weight: 500;">{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endif %}
+
+        <!-- Description -->
+        {% if product.description %}
+        <div style="margin-top: 24px;">
+            <h3 style="font-size: 16px; margin-bottom: 12px;">📝 Description</h3>
+            <p style="line-height: 1.6; color: #444;">{{ product.description }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Price History Chart
+    const priceHistoryData = {{ price_history_json| safe }};
+
+    if (priceHistoryData && priceHistoryData.length > 0) {
+        const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+
+        const datasets = priceHistoryData.map(retailer => ({
+            label: retailer.retailer,
+            data: retailer.data.map(d => ({ x: d.date, y: d.price })),
+            borderColor: retailer.color,
+            backgroundColor: retailer.color + '20',
+            tension: 0.3,
+            fill: false
+        }));
+
+        new Chart(ctx, {
+            type: 'line',
+            data: { datasets },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        type: 'category',
+                        labels: [...new Set(priceHistoryData.flatMap(r => r.data.map(d => d.date)))].sort()
+                    },
+                    y: {
+                        beginAtZero: false,
+                        ticks: {
+                            callback: function (value) {
+                                return '₹' + value.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.dataset.label + ': ₹' + context.parsed.y.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        document.getElementById('priceHistoryChart').parentElement.innerHTML = `
+            <div style="text-align: center; padding: 48px; color: #666;">
+                <div style="font-size: 48px; margin-bottom: 12px;">📊</div>
+                <p>No price history available yet.</p>
+                <p style="font-size: 12px;">History will be recorded as prices are tracked over time.</p>
+            </div>
+        `;
+    }
+
+    // Alert Form Handler
+    document.getElementById('alertForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const messageEl = document.getElementById('alertMessage');
+
+        try {
+            const response = await fetch('{% url "core:set_alert" %}', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}'
+                }
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                messageEl.innerHTML = '<span style="color: #4CAF50;">✓ ' + data.message + '</span>';
+                this.reset();
+            } else {
+                messageEl.innerHTML = '<span style="color: #E62E2E;">✗ ' + data.message + '</span>';
+            }
+        } catch (error) {
+            messageEl.innerHTML = '<span style="color: #E62E2E;">✗ Error setting alert</span>';
+        }
+    });
+</script>
+{% endblock %}

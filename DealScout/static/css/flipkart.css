@@ -1,0 +1,1028 @@
+/* Flipkart-Style CSS - Professional E-commerce Design */
+
+:root {
+    --flipkart-blue: #2874f0;
+    --flipkart-dark-blue: #1a5dc8;
+    --flipkart-yellow: #ffe500;
+    --flipkart-orange: #fb641b;
+    --flipkart-green: #388e3c;
+    --flipkart-bg: #f1f3f6;
+    --flipkart-white: #ffffff;
+    --flipkart-text: #212121;
+    --flipkart-text-light: #878787;
+    --flipkart-border: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Roboto, Arial, sans-serif;
+    background-color: var(--flipkart-bg);
+    color: var(--flipkart-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==================== HEADER ==================== */
+.main-header {
+    background: var(--flipkart-blue);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 16px;
+}
+
+.logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    font-style: italic;
+    letter-spacing: -0.5px;
+}
+
+.logo-tagline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #fff;
+    font-style: italic;
+}
+
+.logo-tagline img {
+    height: 10px;
+}
+
+/* Search Bar */
+.search-container {
+    flex: 1;
+    max-width: 580px;
+    position: relative;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px 48px 12px 16px;
+    border: none;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+}
+
+.search-container input::placeholder {
+    color: var(--flipkart-text-light);
+}
+
+.search-container button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 48px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--flipkart-blue);
+    font-size: 18px;
+}
+
+.search-container button:hover {
+    color: var(--flipkart-dark-blue);
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.header-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 2px;
+    transition: background 0.2s;
+}
+
+.header-btn.login-btn {
+    background: #fff;
+    color: var(--flipkart-blue);
+}
+
+.header-btn.login-btn:hover {
+    background: #f5f5f5;
+}
+
+.header-btn:not(.login-btn):hover {
+    background: var(--flipkart-dark-blue);
+}
+
+.header-link {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-link:hover {
+    color: var(--flipkart-yellow);
+}
+
+/* ==================== CATEGORY NAV ==================== */
+.category-nav {
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.category-nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    overflow-x: auto;
+}
+
+.category-nav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 28px;
+    white-space: nowrap;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.category-item:hover {
+    background: #f5f5f5;
+}
+
+.category-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.category-item i {
+    font-size: 28px;
+    color: var(--flipkart-blue);
+    margin-bottom: 8px;
+}
+
+.category-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+}
+
+/* ==================== HOME LAYOUT ==================== */
+.home-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 16px;
+}
+
+/* Hero Carousel Section */
+.hero-section {
+    background: #fff;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, #2874f0 0%, #1a5dc8 100%);
+    padding: 40px 60px;
+    color: #fff;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.hero-banner h1 {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.hero-banner p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 24px;
+}
+
+.hero-cta {
+    display: inline-block;
+    background: #fff;
+    color: var(--flipkart-blue);
+    padding: 14px 40px;
+    border-radius: 2px;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: box-shadow 0.2s;
+}
+
+.hero-cta:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Section Cards */
+.section-card {
+    background: #fff;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+}
+
+.section-header .view-all {
+    background: var(--flipkart-blue);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.section-header .view-all:hover {
+    background: var(--flipkart-dark-blue);
+}
+
+/* Categories Grid */
+.categories-grid {
+    display: flex;
+    overflow-x: auto;
+    padding: 20px;
+    gap: 20px;
+}
+
+.categories-grid::-webkit-scrollbar {
+    height: 6px;
+}
+
+.categories-grid::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 3px;
+}
+
+.category-card {
+    flex: 0 0 auto;
+    width: 120px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+}
+
+.category-card-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-card-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.category-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+}
+
+.category-card p {
+    font-size: 12px;
+    color: var(--flipkart-green);
+    margin-top: 4px;
+}
+
+/* How It Works */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+}
+
+.works-item {
+    text-align: center;
+    padding: 32px 24px;
+    border-right: 1px solid #f0f0f0;
+}
+
+.works-item:last-child {
+    border-right: none;
+}
+
+.works-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.works-icon i {
+    font-size: 28px;
+    color: var(--flipkart-blue);
+}
+
+.works-item h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--flipkart-text);
+}
+
+.works-item p {
+    font-size: 13px;
+    color: var(--flipkart-text-light);
+    line-height: 1.5;
+}
+
+/* ==================== SEARCH RESULTS ==================== */
+.results-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 10px;
+}
+
+/* Filters Sidebar */
+.filters-sidebar {
+    background: #fff;
+    border-radius: 4px;
+    height: fit-content;
+    position: sticky;
+    top: 70px;
+}
+
+.filters-header {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filters-header h3 {
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.filters-header a {
+    color: var(--flipkart-blue);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.filter-section {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-section h4 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--flipkart-text);
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.filter-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--flipkart-blue);
+}
+
+.filter-option label {
+    font-size: 14px;
+    color: var(--flipkart-text);
+    cursor: pointer;
+}
+
+/* Results Main */
+.results-main {
+    background: #fff;
+    border-radius: 4px;
+}
+
+.results-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.results-header h1 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.results-count {
+    color: var(--flipkart-text-light);
+    font-size: 12px;
+}
+
+.results-count span {
+    color: var(--flipkart-text);
+    font-weight: 500;
+}
+
+/* Best Deal Banner */
+.best-deal-banner {
+    background: linear-gradient(90deg, #fff8e1 0%, #ffecb3 100%);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.best-deal-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.best-deal-content i {
+    color: var(--flipkart-orange);
+    font-size: 24px;
+}
+
+.best-deal-content h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+}
+
+.best-deal-content p {
+    font-size: 12px;
+    color: var(--flipkart-text-light);
+}
+
+.best-deal-price {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+}
+
+/* Product Cards */
+.products-list {
+    padding: 0;
+}
+
+.product-card {
+    display: flex;
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: box-shadow 0.2s;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.product-image {
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-image i {
+    font-size: 64px;
+    color: #eee;
+}
+
+/* Product Placeholder for broken images */
+.product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 8px;
+}
+
+.product-placeholder i {
+    font-size: 48px;
+    color: var(--flipkart-blue);
+    margin-bottom: 8px;
+}
+
+.product-placeholder span {
+    font-size: 12px;
+    color: var(--flipkart-blue);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.product-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.product-title:hover {
+    color: var(--flipkart-blue);
+}
+
+.product-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.rating-badge {
+    background: var(--flipkart-green);
+    color: #fff;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.rating-badge i {
+    font-size: 10px;
+}
+
+.review-count {
+    color: var(--flipkart-text-light);
+    font-size: 13px;
+}
+
+.product-features {
+    margin-bottom: 12px;
+}
+
+.product-features li {
+    font-size: 14px;
+    color: var(--flipkart-text);
+    margin-bottom: 4px;
+    list-style: disc;
+    margin-left: 16px;
+}
+
+.product-price-section {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--flipkart-text);
+}
+
+.product-original-price {
+    font-size: 14px;
+    color: var(--flipkart-text-light);
+    text-decoration: line-through;
+}
+
+.product-discount {
+    font-size: 13px;
+    color: var(--flipkart-green);
+    font-weight: 500;
+}
+
+.product-retailer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--flipkart-text-light);
+    margin-bottom: 12px;
+}
+
+.product-retailer i {
+    font-size: 14px;
+}
+
+.product-actions {
+    margin-top: auto;
+}
+
+.btn-buy {
+    display: inline-block;
+    background: var(--flipkart-orange);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.btn-buy:hover {
+    background: #e55a18;
+}
+
+.btn-wishlist {
+    display: inline-block;
+    background: #fff;
+    color: var(--flipkart-text);
+    padding: 14px 32px;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 8px;
+    transition: border-color 0.2s;
+}
+
+.btn-wishlist:hover {
+    border-color: var(--flipkart-text);
+}
+
+/* Retailer Badge */
+.retailer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.retailer-badge.amazon {
+    background: #fff3e0;
+    color: #ff9900;
+}
+
+.retailer-badge.flipkart {
+    background: #e3f2fd;
+    color: #2874f0;
+}
+
+/* No Results */
+.no-results {
+    padding: 80px;
+    text-align: center;
+}
+
+.no-results i {
+    font-size: 80px;
+    color: #eee;
+    margin-bottom: 24px;
+}
+
+.no-results h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--flipkart-text);
+}
+
+.no-results p {
+    color: var(--flipkart-text-light);
+    font-size: 14px;
+}
+
+/* ==================== FOOTER ==================== */
+.main-footer {
+    background: #172337;
+    color: #fff;
+    padding: 40px 0 20px;
+    margin-top: 20px;
+}
+
+.footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #2b3e50;
+}
+
+.footer-col h4 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--flipkart-text-light);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.footer-col a {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.footer-col a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-bottom-left {
+    display: flex;
+    gap: 40px;
+}
+
+.footer-bottom-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-bottom-item i {
+    font-size: 28px;
+    color: var(--flipkart-yellow);
+}
+
+.footer-bottom-item span {
+    font-size: 12px;
+    color: var(--flipkart-text-light);
+}
+
+.footer-bottom-item strong {
+    font-size: 14px;
+    color: #fff;
+}
+
+.footer-copyright {
+    font-size: 12px;
+    color: var(--flipkart-text-light);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .results-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-sidebar {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-actions {
+        display: none;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .works-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .works-item {
+        border-right: none;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .product-card {
+        flex-direction: column;
+    }
+
+    .product-image {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 16px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-search-form {
+        flex-direction: column;
+    }
+
+    .hero-search-form input {
+        border-radius: 4px;
+    }
+
+    .hero-search-form button {
+        border-radius: 4px;
+        width: 100%;
+    }
+}
+
+/* ==================== HERO SEARCH BANNER ==================== */
+.hero-search-banner {
+    background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.hero-search-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-search-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.hero-search-icon i {
+    font-size: 28px;
+    color: #fff;
+}
+
+.hero-search-banner h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.hero-search-banner p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 32px;
+}
+
+.hero-search-banner p strong {
+    color: #fff;
+}
+
+.hero-search-form {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.hero-search-form input {
+    flex: 1;
+    padding: 18px 24px;
+    border: none;
+    font-size: 16px;
+    outline: none;
+}
+
+.hero-search-form input::placeholder {
+    color: #999;
+}
+
+.hero-search-form button {
+    background: var(--flipkart-blue);
+    color: #fff;
+    border: none;
+    padding: 18px 32px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.hero-search-form button:hover {
+    background: var(--flipkart-dark-blue);
+}
+
+.hero-powered {
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    margin-bottom: 0 !important;
+}
+
+.hero-powered i {
+    color: var(--flipkart-yellow);
+}
